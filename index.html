@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi Timer Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Multiple Timers App</h1>
+        </header>
+
+        <!-- Timer Input Section -->
+        <section class="timer-input-section">
+            <h2>Set Timer</h2>
+            <div class="input-container">
+                <div class="time-input">
+                    <label for="hours">Hours</label>
+                    <input type="number" id="hours" min="0" max="23" value="0" placeholder="00">
+                </div>
+                <span class="time-separator">:</span>
+                <div class="time-input">
+                    <label for="minutes">Minutes</label>
+                    <input type="number" id="minutes" min="0" max="59" value="0" placeholder="00">
+                </div>
+                <span class="time-separator">:</span>
+                <div class="time-input">
+                    <label for="seconds">Seconds</label>
+                    <input type="number" id="seconds" min="0" max="59" value="0" placeholder="00">
+                </div>
+            </div>
+            <button id="start-timer-btn" class="start-btn">Start Alarm</button>
+            <p id="error-message" class="error-message"></p>
+        </section>
+
+        <!-- Active Timers Display Section -->
+        <section class="active-timers-section">
+            <h2>Active Timers</h2>
+            <div id="timers-container" class="timers-container">
+                <!-- Dynamic timers will be added here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Audio element for timer end alert -->
+    <audio id="timer-alert" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBCx+zPLaizsIG2m98OScTgwPUKXh8LZqHAU2jtTxznsxBSp9y/HajzsJGWi58OShUA8MUabj8LhrHQU0jdPxy3wvBSx7yvDaiz0IGma68OegUg8MUKPg77RuGwc4kdbyy30sBSV7yvHajT8JGma78OafTA8OUKLf77VvHQc4kdTxzH8wBSF3x+/fkj8LEVuz6Oenax4GLo3U8Mx/MQUieMjw3Yk+CRpmuvDon1EMEV2v5e+xbiIIPpHS8cp9UAQBY7Tr56xZFg5Lo+Pwsm8gBjmR1PHLfzEFIHjI8N2JPwkaZrvw6J9RDBFdr+TvsG8iCD+R0vHKfl0DBWSz6+SrXhgPTKXi77JxIQc5kdPxy34xBB94yPHdi0MKF2S48OifUQwRXK/k77BvJAg/ktPxyn5dAwRjs+vkrF4YD02l4e+ycSEHOpHU8ct+MQQfechw4ZFEChZku+/nn1EMEVuv5O+wcCQIP5LU8cp+XAMEZLPr5KxeGQ9NpuLvsnAhBjqS1PHLpjEEH3nI8OOQRAoWZLvv6J9RDBFbr+TvsHAiCD+T1fHKfVwDBGSy6+SsXhkPTabi77JwIwY6k9XxzH8yBB94yPDjgEQLF2e48OifTwwRWa/l77FxIgdAk9bxy35cAwRks+vkql8ZD02n4++ycCMGOpPW8s1/NAQeeMnw44REChZou+/nn1ALE1qu5u+xcSMHQJTX8ct8XQMEZbPr5KpfGA9Np+LvsnAkBjqT1vLNfzUEHnjK8eORRQsVarrv6J9QCxNartfssnAkBz+U2PHLfGkDA2Sz7OSqYBkOTKfi77JxJQU4lNnyzIA2BB15yvLiiktSExlqvO/nnlEMFGK+7e+xbh4BHWe98OqUUw4bXrbt8bVrHANlxO/us2odB0Cs4/C1bSEGN5HP8s+ANwQdecry4ohKUxIYabbw559RDBJgvu3vsW4dAh1lvO/qlFMNGl217fC0bBsEZMPv7rNoHwdBrOPwtm0iBjiRz/LPgDYEHXnK8uOISVQSGWm18OefUAsSYL7t72xvHQIcZL3w6ZRUDRpdtO3vtGweA2TD7+6zaR4HQazk8LVsIwc4kdDyz4A2BB15yvLiiFBUEhZotfDnn1ALEmC+7e9ubh0CHGa98OqUVAwYXbPt77RsHgJkw+/us2kfB0Gs5PC1bCMGN5DQ8c+ANgQdecvy4ohRVBIWZ7Tw6J9QDA9gvOzvbm8dAhxmvPDqlVUMF1yz7e+0axwEZcTv77NpHgdBrOTwtWojBjaN0PHPfzUEHHjL8uGHUVQRFWe18Oifow8RYrzt7W5vHQIcZbzw6pVVCxhdtO3vtGscBGXE7+6zaR4HQqzk8LVtIQY2jdDxz38yBB54y/LgjFJSExRntvDon6MNEWGy7e5xcSMGP5XY8s19aAMEZrPr5apeGQ5AAAA=" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #2b2b2b;
+    min-height: 100vh;
+    padding: 20px;
+    color: #fff;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px 20px;
+}
+
+.header h1 {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Timer Input Section */
+.timer-input-section {
+    background: #1a2332;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    margin-bottom: 40px;
+}
+
+.timer-input-section h2 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.input-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.time-input {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.time-input label {
+    font-size: 0.9rem;
+    color: #8a9ba8;
+    font-weight: 400;
+    min-width: 60px;
+}
+
+.time-input input {
+    width: 60px;
+    padding: 12px 8px;
+    font-size: 1.3rem;
+    text-align: center;
+    border: none;
+    background: #0f1923;
+    color: #fff;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.time-input input:focus {
+    background: #141f2e;
+    box-shadow: 0 0 0 2px rgba(244, 196, 48, 0.3);
+}
+
+.time-input input::-webkit-inner-spin-button,
+.time-input input::-webkit-outer-spin-button {
+    opacity: 1;
+}
+
+.time-separator {
+    color: #8a9ba8;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 5px;
+}
+
+.start-btn {
+    display: block;
+    margin: 0 auto;
+    padding: 12px 35px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #000;
+    background: #dbf15d;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 12px rgba(244, 196, 48, 0.3);
+}
+
+.start-btn:hover {
+    background: #5dff3d;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(228, 250, 106, 0.4);
+}
+
+.start-btn:active {
+    transform: translateY(0);
+}
+
+.error-message {
+    text-align: center;
+    color: #e74c3c;
+    margin-top: 15px;
+    font-weight: 500;
+    min-height: 20px;
+}
+
+/* Active Timers Section */
+.active-timers-section {
+    padding: 0;
+}
+
+.active-timers-section h2 {
+    color: #fff;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.timers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Individual Timer Card */
+.timer-card {
+    background: #1a2332;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s ease;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.timer-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4);
+}
+
+.timer-display {
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 3px;
+}
+
+.stop-btn {
+    padding: 10px 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #000;
+    background: #f4c430;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(244, 196, 48, 0.2);
+}
+
+.stop-btn:hover {
+    background: #ffce3d;
+    transform: scale(1.05);
+}
+
+.stop-btn:active {
+    transform: scale(0.98);
+}
+
+/* Timer Ended State */
+.timer-card.ended {
+    background: #1a2332;
+    animation: pulse 1s ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.timer-card.ended .timer-display {
+    font-size: 2rem;
+    color: #8a9ba8;
+}
+
+.timer-ended-message {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #f4c430;
+    text-align: center;
+    background: #0f1923;
+    padding: 15px 40px;
+    border-radius: 30px;
+    margin-bottom: 5px;
+}
+
+.dismiss-btn {
+    padding: 10px 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #000;
+    background: #f4c430;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(244, 196, 48, 0.2);
+}
+
+.dismiss-btn:hover {
+    background: #ffce3d;
+    transform: scale(1.05);
+}
+
+.dismiss-btn:active {
+    transform: scale(0.98);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #8a9ba8;
+    font-size: 1rem;
+}
+
+.empty-state::before {
+    content: "⏰";
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 15px;
+    opacity: 0.4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+    }
+
+    .header h1 {
+        font-size: 1.8rem;
+    }
+
+    .timer-input-section {
+        padding: 30px 25px;
+    }
+
+    .timer-display {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .timer-input-section {
+        padding: 25px 20px;
+    }
+
+    .timer-input-section h2,
+    .active-timers-section h2 {
+        font-size: 1.1rem;
+    }
+
+    .input-container {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .time-input input {
+        width: 55px;
+        font-size: 1.2rem;
+    }
+
+    .timer-display {
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+    }
+
+    .timer-card {
+        padding: 25px 30px;
+    }
+}
